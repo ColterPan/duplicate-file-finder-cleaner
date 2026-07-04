@@ -7,6 +7,7 @@ Built for situations like a shared drive or NAS that's filling up with copies of
 ## How it works
 
 Files are compared by their **content**, not their name. The tool:
+
 1. Walks through every file in the folder you select (including subfolders).
 2. Groups files by size first (a cheap first pass — files of different sizes can never be duplicates).
 3. For files that share a size, computes a SHA-256 hash of the file's contents.
@@ -25,12 +26,12 @@ Requires Python 3.9+ (uses only the standard library — no `pip install` needed
 ```bash
 # 1. (Optional) generate some sample duplicate files to try the tool on
 python create_test_files.py
-
 # 2. Launch the app
 python main.py
 ```
 
 In the app:
+
 1. Click **Browse Folder** and select a folder (e.g. the generated `test_files/` folder).
 2. Click **Scan**. Duplicate files will appear grouped together in the table.
 3. Within each group, the first file is marked `KEEP` and the rest are pre-checked `[x]` for removal. Click the "Remove?" cell on any row to toggle whether that file will be archived.
